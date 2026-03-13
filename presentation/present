@@ -1,0 +1,51 @@
+#!/bin/bash
+[ -z "$1" ] && echo "Usage: present <markdown-file> [theme]" && exit 1
+[ ! -f "$1" ] && echo "File not found: $1" && exit 1
+
+MD_FILE="$1"
+THEME="${2:-black}"
+PORT=8000
+
+cat > index.html << 'EOF'
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Presentation</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/theme/THEME_NAME.css">
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown="MARKDOWN_FILE" data-separator="^\n## " data-separator-vertical="^\n### "></section>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.0.4/plugin/markdown/markdown.js"></script>
+  <script>
+    Reveal.initialize({
+      plugins: [RevealMarkdown],
+      hash: true
+    });
+  </script>
+</body>
+</html>
+EOF
+
+sed -i.bak "s|MARKDOWN_FILE|$MD_FILE|" index.html
+sed -i.bak "s|THEME_NAME|$THEME|" index.html
+rm index.html.bak
+
+python3 -m http.server $PORT > /dev/null 2>&1 &
+SERVER_PID=$!
+
+sleep 1
+open "http://localhost:$PORT" 2>/dev/null || xdg-open "http://localhost:$PORT" 2>/dev/null
+
+echo "Presentation running at http://localhost:$PORT"
+echo "Press Ctrl+C to stop"
+
+trap "kill $SERVER_PID 2>/dev/null" EXIT
+wait $SERVER_PID
