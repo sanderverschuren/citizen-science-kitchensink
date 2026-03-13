@@ -1,0 +1,17 @@
+table {
+  max-width: 40em;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.5rem;
+  text-align: left;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+tbody tr:nth-child(odd) {
+  background: #f9f9f9;
+}
