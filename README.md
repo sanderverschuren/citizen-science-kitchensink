@@ -10,8 +10,14 @@ Start the backend
 
     cd backend
     npm i
-    npm start
+    npm run dev
 
 ## Step 3
+
+Start the frontend
+
+    cd citizen-science-kitchensink
+    npm i
+    npm run dev
 
 Go through the exercises.md

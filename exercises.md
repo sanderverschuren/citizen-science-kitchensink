@@ -13,7 +13,7 @@ Back-end endpoints (provided) return realistic but fabricated data. Exercises pr
 
 ## Exercise overview
 
-The exercises are somewhat ordered from simple to complex. Start with simple, and let your own curiosity guide you when progressing.
+The exercises are somewhat ordered from simple to complex. Start with simple and let your own curiosity guide you when progressing.
 
 ## Starter hints
 
